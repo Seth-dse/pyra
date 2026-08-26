@@ -1,0 +1,47 @@
+# Classes, decorators, dataclasses, properties and dunder methods all behave
+# exactly as they do in Python -- only the block syntax changes.
+
+from dataclasses import dataclass
+from math import sqrt
+
+@dataclass
+class Vector {
+    x: float
+    y: float
+
+    @property
+    def length(self) -> float {
+        return sqrt(self.x ** 2 + self.y ** 2)
+    }
+
+    def __add__(self, other) {
+        return Vector(self.x + other.x, self.y + other.y)
+    }
+
+    def __repr__(self) {
+        return f"Vector({self.x}, {self.y})"
+    }
+}
+
+class Shape {
+    def area(self) {
+        raise NotImplementedError
+    }
+}
+
+class Circle(Shape) {
+    def __init__(self, radius) {
+        self.radius = radius
+    }
+
+    def area(self) {
+        return 3.141592653589793 * self.radius ** 2
+    }
+}
+
+a = Vector(3, 4)
+b = Vector(1, 1)
+
+print(a, "+", b, "=", a + b)
+print("length of", a, "is", a.length)
+print("circle area:", round(Circle(2).area(), 4))

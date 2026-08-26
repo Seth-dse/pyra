@@ -1,0 +1,16 @@
+# The traditional beginning.
+# Run with:  pyra run examples/hello.pa
+
+def greet(name) {
+    return f"Hello, {name}!"
+}
+
+def main() {
+    for name in ["world", "Pyra"] {
+        print(greet(name))
+    }
+}
+
+if __name__ == "__main__" {
+    main()
+}

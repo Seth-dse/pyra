@@ -1,0 +1,12 @@
+# An importable Pyra module.  Other .pa files -- and plain .py files -- can
+# `import geometry` once the Pyra import hook is installed.
+
+PI = 3.141592653589793
+
+def area(radius) {
+    return PI * radius ** 2
+}
+
+def perimeter(radius) {
+    return 2 * PI * radius
+}

@@ -1,0 +1,12 @@
+# Importing another .pa module, plus the standard library, side by side.
+
+import json
+from geometry import PI, area, perimeter
+
+report = {
+    "pi": round(PI, 5),
+    "area": round(area(2), 4),
+    "perimeter": round(perimeter(2), 4),
+}
+
+print(json.dumps(report, indent=2))

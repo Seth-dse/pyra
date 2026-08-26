@@ -1,0 +1,30 @@
+# Braces mean two different things here, and Pyra tells them apart from
+# context -- exactly like Python tells a tuple from a parenthesised group.
+
+defaults = {"retries": 3, "verbose": False}
+letters = {"a", "b", "c"}
+squares = {n: n * n for n in range(6)}
+
+def describe(settings) {
+    # A dict literal in the header of an `if`, followed by the block brace.
+    if settings == {"retries": 3, "verbose": False} {
+        return "defaults"
+    }
+    if not settings {
+        return "empty"
+    }
+    return "custom"
+}
+
+print(describe(defaults))
+print(describe({}))
+print(describe({"retries": 9}))
+print(sorted(letters))
+print(squares)
+
+pairs = [
+    (k, v)
+    for k, v in squares.items()
+    if v % 2 == 0
+]
+print(pairs)

@@ -1,0 +1,46 @@
+# Exception handling, context managers, and generators.
+
+from contextlib import contextmanager
+
+@contextmanager
+def stage(name) {
+    print(f"-> {name}")
+    try {
+        yield
+    } finally {
+        print(f"<- {name}")
+    }
+}
+
+def parse_port(raw) {
+    try {
+        port = int(raw)
+    } except ValueError {
+        raise ValueError(f"{raw!r} is not a port number") from None
+    }
+
+    if not 1 <= port <= 65535 {
+        raise ValueError(f"port {port} is out of range")
+    }
+    return port
+}
+
+def countdown(n) {
+    while n > 0 {
+        yield n
+        n -= 1
+    }
+}
+
+with stage("parsing") {
+    print(parse_port("8080"))
+    for raw in ["70000", "http"] {
+        try {
+            parse_port(raw)
+        } except ValueError as exc {
+            print("rejected:", exc)
+        }
+    }
+}
+
+print(list(countdown(5)))
