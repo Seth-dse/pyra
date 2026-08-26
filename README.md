@@ -1,5 +1,9 @@
 # Pyra
 
+[![CI](https://github.com/Seth-dse/pyra/actions/workflows/ci.yml/badge.svg)](https://github.com/Seth-dse/pyra/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/downloads/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
 **Python's semantics. Braced syntax. `.pa` files.**
 
 Pyra is Python with two changes to the surface grammar:
